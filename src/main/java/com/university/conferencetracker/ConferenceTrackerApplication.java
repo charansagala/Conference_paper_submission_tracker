@@ -9,8 +9,15 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * This is the entry point of the Spring Boot application.
  * The @SpringBootApplication annotation enables:
  * - Auto-configuration
- * - Component scanning
+ * - Component scanning (scans this package and all sub-packages)
  * - Configuration properties
+ * 
+ * Project Structure:
+ * - Controllers: com.university.conferencetracker.controller
+ * - Services: com.university.conferencetracker.service
+ * - Repositories: com.university.conferencetracker.repository
+ * - Models: com.university.conferencetracker.model
+ * - Views: /webapp/*.jsp
  * 
  * @author University Project
  * @version 1.0

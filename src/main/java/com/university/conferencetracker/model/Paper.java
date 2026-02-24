@@ -1,135 +1,171 @@
 package com.university.conferencetracker.model;
 
-import java.time.LocalDate;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import java.time.LocalDateTime;
 
 /**
- * Paper Model Class (PLACEHOLDER FOR FUTURE IMPLEMENTATION)
- * 
- * Represents a conference paper submission.
- * This is a basic placeholder that will be expanded in future phases.
- * 
- * Future features will include:
- * - Paper submission
- * - Status tracking
- * - Deadline management
- * - Reviewer assignment
+ * Paper Entity - Represents submitted research papers
+ * Stored in 'papers' table
  */
+@Entity
+@Table(name = "papers")
 public class Paper {
     
-    private Long paperId;
-    private String title;
-    private String abstractText;
-    private String authorUsername;
-    private PaperStatus status;
-    private LocalDate submissionDate;
-    private LocalDate deadline;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     
-    /**
-     * Enum for Paper Status
-     */
-    public enum PaperStatus {
-        DRAFT,          // Paper is being written
-        SUBMITTED,      // Paper submitted for review
-        UNDER_REVIEW,   // Currently being reviewed
-        ACCEPTED,       // Paper accepted
-        REJECTED,       // Paper rejected
-        REVISION        // Needs revision
-    }
+    @NotBlank(message = "Author email is required")
+    @Column(name = "author_email", nullable = false)
+    private String authorEmail;
     
-    /**
-     * Default Constructor
-     */
+    @NotBlank(message = "Paper title is required")
+    @Column(name = "paper_title", nullable = false)
+    private String paperTitle;
+    
+    @NotBlank(message = "College name is required")
+    @Column(name = "college_name", nullable = false)
+    private String collegeName;
+    
+    @NotBlank(message = "Conference name is required")
+    @Column(name = "conference_name", nullable = false)
+    private String conferenceName;
+    
+    @Column(name = "file_path")
+    private String filePath;
+    
+    @Column(name = "status", nullable = false)
+    private String status = "SUBMITTED"; // SUBMITTED, UNDER_REVIEW, REVIEWED, ACCEPTED, REJECTED
+    
+    @Column(name = "uploaded_date")
+    private LocalDateTime uploadedDate;
+    
+    @Column(name = "reviewer_id")
+    private Long reviewerId; // ID of assigned reviewer
+    
+    @Column(name = "review_score")
+    private Integer reviewScore; // Rating out of 10
+    
+    @Column(name = "review_comments", columnDefinition = "TEXT")
+    private String reviewComments; // Reviewer's comments
+
+    // Constructors
     public Paper() {
+        this.uploadedDate = LocalDateTime.now();
+        this.status = "SUBMITTED";
     }
-    
-    /**
-     * Parameterized Constructor
-     */
-    public Paper(Long paperId, String title, String abstractText, String authorUsername) {
-        this.paperId = paperId;
-        this.title = title;
-        this.abstractText = abstractText;
-        this.authorUsername = authorUsername;
-        this.status = PaperStatus.DRAFT;
-        this.submissionDate = LocalDate.now();
+
+    public Paper(String authorEmail, String paperTitle, String collegeName, String conferenceName, String filePath) {
+        this.authorEmail = authorEmail;
+        this.paperTitle = paperTitle;
+        this.collegeName = collegeName;
+        this.conferenceName = conferenceName;
+        this.filePath = filePath;
+        this.uploadedDate = LocalDateTime.now();
+        this.status = "SUBMITTED";
     }
     
     // Getters and Setters
-    
-    public Long getPaperId() {
-        return paperId;
+    public Long getId() {
+        return id;
     }
     
-    public void setPaperId(Long paperId) {
-        this.paperId = paperId;
+    public void setId(Long id) {
+        this.id = id;
     }
     
-    public String getTitle() {
-        return title;
+    public String getAuthorEmail() {
+        return authorEmail;
     }
     
-    public void setTitle(String title) {
-        this.title = title;
+    public void setAuthorEmail(String authorEmail) {
+        this.authorEmail = authorEmail;
     }
     
-    public String getAbstractText() {
-        return abstractText;
+    public String getPaperTitle() {
+        return paperTitle;
     }
     
-    public void setAbstractText(String abstractText) {
-        this.abstractText = abstractText;
+    public void setPaperTitle(String paperTitle) {
+        this.paperTitle = paperTitle;
     }
     
-    public String getAuthorUsername() {
-        return authorUsername;
+    public String getCollegeName() {
+        return collegeName;
     }
     
-    public void setAuthorUsername(String authorUsername) {
-        this.authorUsername = authorUsername;
+    public void setCollegeName(String collegeName) {
+        this.collegeName = collegeName;
     }
     
-    public PaperStatus getStatus() {
+    public String getConferenceName() {
+        return conferenceName;
+    }
+    
+    public void setConferenceName(String conferenceName) {
+        this.conferenceName = conferenceName;
+    }
+    
+    public String getFilePath() {
+        return filePath;
+    }
+    
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
+    }
+    
+    public String getStatus() {
         return status;
     }
     
-    public void setStatus(PaperStatus status) {
+    public void setStatus(String status) {
         this.status = status;
     }
     
-    public LocalDate getSubmissionDate() {
-        return submissionDate;
+    public LocalDateTime getUploadedDate() {
+        return uploadedDate;
     }
     
-    public void setSubmissionDate(LocalDate submissionDate) {
-        this.submissionDate = submissionDate;
+    public void setUploadedDate(LocalDateTime uploadedDate) {
+        this.uploadedDate = uploadedDate;
     }
     
-    public LocalDate getDeadline() {
-        return deadline;
+    public Long getReviewerId() {
+        return reviewerId;
     }
     
-    public void setDeadline(LocalDate deadline) {
-        this.deadline = deadline;
+    public void setReviewerId(Long reviewerId) {
+        this.reviewerId = reviewerId;
     }
     
-    /**
-     * Check if paper deadline has passed
-     * @return true if deadline has passed
-     */
-    public boolean isDeadlinePassed() {
-        if (deadline == null) {
-            return false;
-        }
-        return LocalDate.now().isAfter(deadline);
+    public Integer getReviewScore() {
+        return reviewScore;
+    }
+    
+    public void setReviewScore(Integer reviewScore) {
+        this.reviewScore = reviewScore;
+    }
+    
+    public String getReviewComments() {
+        return reviewComments;
+    }
+    
+    public void setReviewComments(String reviewComments) {
+        this.reviewComments = reviewComments;
     }
     
     @Override
     public String toString() {
         return "Paper{" +
-                "paperId=" + paperId +
-                ", title='" + title + '\'' +
-                ", status=" + status +
-                ", deadline=" + deadline +
+                "id=" + id +
+                ", authorEmail='" + authorEmail + '\'' +
+                ", paperTitle='" + paperTitle + '\'' +
+                ", collegeName='" + collegeName + '\'' +
+                ", conferenceName='" + conferenceName + '\'' +
+                ", status='" + status + '\'' +
+                ", uploadedDate=" + uploadedDate +
+                ", reviewerId=" + reviewerId +
                 '}';
     }
 }

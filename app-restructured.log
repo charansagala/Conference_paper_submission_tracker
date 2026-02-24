@@ -1,0 +1,57 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.1)
+
+2026-02-01T15:20:15.181+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] c.u.c.ConferenceTrackerApplication       : Starting ConferenceTrackerApplication using Java 25.0.1 with PID 6121 (/Users/charansagala/Desktop/javaproject2.0/target/conference-tracker-1.0.0.jar started by charansagala in /Users/charansagala/Desktop/javaproject2.0)
+2026-02-01T15:20:15.182+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] c.u.c.ConferenceTrackerApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-02-01T15:20:15.653+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-01T15:20:15.683+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 26 ms. Found 1 JPA repository interface.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (jar:nested:/Users/charansagala/Desktop/javaproject2.0/target/conference-tracker-1.0.0.jar/!BOOT-INF/lib/tomcat-embed-core-10.1.17.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-02-01T15:20:15.968+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-02-01T15:20:15.976+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-01T15:20:15.976+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.17]
+2026-02-01T15:20:16.384+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] org.apache.jasper.servlet.TldScanner     : At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-01T15:20:16.526+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-01T15:20:16.526+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1283 ms
+2026-02-01T15:20:16.547+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-01T15:20:16.689+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:conference_tracker user=SA
+2026-02-01T15:20:16.690+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-01T15:20:16.701+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:conference_tracker'
+2026-02-01T15:20:16.765+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-01T15:20:16.802+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-02-01T15:20:16.824+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-02-01T15:20:16.945+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-01T15:20:16.973+05:30  WARN 6121 --- [Conference Paper Submission Tracker] [           main] org.hibernate.dialect.Dialect            : HHH000511: The 2.2.0 version for [org.hibernate.dialect.MySQLDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 8.0.0. Check the community dialects project for available legacy versions.
+2026-02-01T15:20:16.976+05:30  WARN 6121 --- [Conference Paper Submission Tracker] [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-01T15:20:17.421+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    alter table users 
+       drop index UKrt5t35g9uapoa2ucv5t5tjkov
+Hibernate: 
+    alter table users 
+       add constraint UKrt5t35g9uapoa2ucv5t5tjkov unique (email, role)
+2026-02-01T15:20:17.446+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-01T15:20:17.637+05:30  WARN 6121 --- [Conference Paper Submission Tracker] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-01T15:20:17.787+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-02-01T15:20:17.799+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [           main] c.u.c.ConferenceTrackerApplication       : Started ConferenceTrackerApplication in 2.836 seconds (process running for 3.159)
+
+========================================
+Conference Tracker Started Successfully!
+Access the application at: http://localhost:8080
+========================================
+
+2026-02-01T15:20:34.403+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-01T15:20:34.403+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-02-01T15:20:34.404+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-02-01T15:30:51.525+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-01T15:30:51.531+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-02-01T15:30:51.534+05:30  INFO 6121 --- [Conference Paper Submission Tracker] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
